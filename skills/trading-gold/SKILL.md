@@ -78,23 +78,32 @@ Skor 0–5 per zona, satu poin masing-masing:
 
 Skor >= 4: rencana aktif. Skor 3: aktif, lot setengah (0.02). Skor <= 2: NO TRADE.
 
-## Langkah 7: Output
-Tulis ke `signals/YYYY-MM-DD.md` (London) atau `signals/YYYY-MM-DD-ny.md` (New York) di repo, atau `/mnt/project-files/analysis/signals/` kalau repo tidak ada:
+## Langkah 7: Output (format sinyal + gambar)
+Format wajib, untuk setiap zona:
+1. Gambar (kartu sinyal PNG)
+2. Area entry + jenis entry (BUY/SELL, setelah konfirmasi M5)
+3. Area TP + pips (TP1 +50 pips, TP2 +100 pips; 1 pip = $0,10)
+4. SL + pips (-50 pips)
 
-```
-# XAUUSD scalping <sesi> YYYY-MM-DD HH:MM WIB
-Harga: X (sumber, jam). Berlaku sampai: HH:MM WIB
-Bias H1: <buy/sell/netral>, ATR M5 $X, ATR M15 $X
-Blackout berita: <jam WIB>
-Zona 1: BUY/SELL di X–X (alasan). Trigger: <sweep/CHoCH M5>. Entry ~X SL X TP1 X TP2 X. Skor N/5
-Zona 2: (opsional, sama format)
-Lot Mode A: 0.04 (risk 20 USC) | skor 3: 0.02
-Lot Mode B: X.XX (target 2000 USC, rugi di SL XXXX USC)
-Sumber: <link>
-```
-Lalu baris push satu kalimat, <= 200 karakter, tanpa markdown, contoh:
-`XAU London: BUY zona 3982-3985 tunggu sweep+close M5, SL 3977 TP 3987/3992, 0.04 lot, skor 4/5, s/d 17:00 WIB`
+Cara membuat gambar:
+- `pip install -q matplotlib` kalau belum ada.
+- Tulis spec JSON ke `signals/cards/YYYY-MM-DD-<sesi>.json` (lihat docstring `tools/signal_card.py` dan contoh `signals/cards/2026-11-04-london.json`): title, time, price, source, valid_until, bias, note, levels (pivot, S1/R1, high/low Asia, PDH/PDL), signals (side, zone, entry, sl, tp[2], trigger, lot, score, type).
+- `python3 tools/signal_card.py <spec.json> signals/cards/YYYY-MM-DD-<sesi>.png`, lalu buka PNG-nya dan cek tidak ada teks terpotong.
+- Gambar ini skema level, bukan chart candle. Tulis itu di field note kalau zona berasal dari level analis.
+- Salin PNG ke `/mnt/project-files/analysis/signals/` dan lampirkan ke balasan (attached_outputs) supaya muncul di thread.
 
+Teks balasan (selain gambar), singkat:
+```
+XAUUSD <sesi> | harga X (sumber, jam) | s/d HH:MM WIB
+1) SELL area X-X (entry ~X) | TP1 X (+50 pips) TP2 X (+100 pips) | SL X (-50 pips) | lot 0.04 | skor N/5
+   Trigger: <...>
+2) BUY ...
+Berita: <jam WIB>. Mode B: lot X.XX, rugi di SL XXXX USC.
+```
+Juga tulis teks yang sama ke `signals/YYYY-MM-DD.md` (London) atau `signals/YYYY-MM-DD-ny.md` (New York).
+
+Baris push satu kalimat, <= 200 karakter, tanpa markdown, contoh:
+`XAU London: SELL 3939-3942 SL 3944 (-50p) TP 3934/3929 (+50/+100p) 0.04 lot skor 4/5 s/d 17:00 WIB`
 Kalau sesi ini berjalan dari jadwal otomatis, jadikan baris push itu kalimat pertama ringkasan akhir (itu yang muncul di notifikasi HP).
 
 ## Langkah 8: Jurnal

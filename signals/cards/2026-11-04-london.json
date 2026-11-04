@@ -1,0 +1,11 @@
+{"title": "XAUUSD Scalping - Sesi London", "time": "2026-11-04 10:03 WIB",
+ "price": 3927.7, "source": "FXEmpire 03:03 UTC", "valid_until": "17:00 WIB",
+ "bias": "Bearish (di bawah MA20 D1 ~4078, channel turun, ekspektasi Fed hike)",
+ "note": "Skema level dari harga + level analis, bukan candle M5/M15. Entry hanya setelah trigger M5. 1 pip = $0,10. Bukan saran finansial.",
+ "levels": [{"price": 3936.6, "label": "Pivot"}, {"price": 3902.8, "label": "S1"}, {"price": 3971, "label": "High Selasa"}],
+ "signals": [
+  {"side": "SELL", "zone": [3939, 3942], "entry": 3939, "sl": 3944, "tp": [3934, 3929],
+   "trigger": "sweep >3942 lalu M5 close <3939", "lot": "0.04", "score": "4/5", "type": "(konfirmasi M5)"},
+  {"side": "BUY", "zone": [3870, 3873], "entry": 3872, "sl": 3867, "tp": [3877, 3882],
+   "trigger": "sweep <3870 lalu M5 close >3872", "lot": "0.02", "score": "3/5", "type": "(konfirmasi M5)"}
+ ]}
