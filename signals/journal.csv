@@ -2,4 +2,5 @@ tanggal,sesi,arah,entry,sl,tp1,skor,status
 2026-11-04,london,SELL,3940,3945,3935,4/5,sl
 2026-11-04,london,SELL,3933,3938,3928,4/5,tidak-trigger
 2026-11-04,london-r2,BUY,4003,3998,4008,3/5,batal
-2026-11-04,london-1349,NO TRADE,,,,,-
+2026-11-04,london-1349,NO TRADE,,,,,no-trade-benar
+2026-11-04,ny,NO TRADE,,,,,-

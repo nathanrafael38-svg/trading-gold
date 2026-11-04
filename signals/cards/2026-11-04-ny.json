@@ -1,0 +1,10 @@
+{"title": "XAUUSD Scalping - Sesi New York: NO TRADE", "time": "2026-11-04 19:45 WIB",
+ "price": 4039.1, "source": "FXEmpire 12:39 UTC", "valid_until": "23:00 WIB",
+ "bias": "NO TRADE. H1 naik kuat (HH sejak low 3919.85, RSI H1 ~72 jam 07:31 UTC), H4 pulih tapi masih di bawah MA20 D1 ~4078. Harga sudah +\\$120 dari low dan berada \\$7 di bawah resistance IG 4046-4073. Tidak ada demand dengan >=2 pembalikan terkonfirmasi dalam \\$15 (4024-4039) yang bisa dibuktikan tanpa candle. BUY di sini = mengejar.",
+ "note": "Skema level dari harga + level analis, bukan candle M1-M15. ADP 20:15, Trade Balance 20:30, ISM Services 22:00 WIB. Bukan saran finansial.",
+ "levels": [{"price": 4073.0, "label": "IG Fib 61.8% / resistance"},
+            {"price": 4046.0, "label": "IG resistance bawah"},
+            {"price": 4029.0, "label": "High Asia (TradingKey)"},
+            {"price": 4010.8, "label": "Support pivot FXEmpire"},
+            {"price": 4000.0, "label": "Level psikologis 4000"}],
+ "signals": []}
