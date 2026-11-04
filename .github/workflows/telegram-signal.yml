@@ -1,0 +1,40 @@
+name: Kirim sinyal ke Telegram
+
+# Tiap kartu sinyal baru (signals/cards/*.json) yang di-push ke main
+# dikirim ke Telegram sebagai foto + caption entry/TP/SL.
+on:
+  push:
+    branches: [main]
+    paths: ["signals/cards/*.json"]
+  workflow_dispatch:
+    inputs:
+      card:
+        description: "Path kartu JSON, mis. signals/cards/2026-11-04-london.json"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Kirim kartu
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CARD: ${{ github.event.inputs.card }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$CARD" ]; then
+            files="$CARD"
+          else
+            # kartu yang ditambah/diubah di push ini saja
+            files=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- 'signals/cards/*.json' 2>/dev/null \
+                    || git diff --name-only --diff-filter=AM HEAD~1 HEAD -- 'signals/cards/*.json')
+          fi
+          [ -z "$files" ] && { echo "tidak ada kartu baru"; exit 0; }
+          for f in $files; do python3 tools/telegram_send.py "$f"; done
