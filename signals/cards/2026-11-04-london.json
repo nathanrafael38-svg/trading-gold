@@ -1,11 +1,8 @@
-{"title": "XAUUSD Scalping - Sesi London (revisi)", "time": "2026-11-04 10:35 WIB",
- "price": 3935.4, "source": "FXEmpire 03:35 UTC", "valid_until": "17:00 WIB",
- "bias": "H4 bearish, H1 bearish (di bawah MA20 D1 ~4078, channel turun, Fed hike). Buy tidak ada: melawan trend dan mentok resistance 3940.",
- "note": "Skema level dari harga + level analis, bukan candle M1-M15. Entry hanya setelah trigger M5 (M1 untuk presisi). 1 pip = $0,10. Bukan saran finansial.",
- "levels": [{"price": 3942, "label": "Resistance (ex-support)"}],
- "signals": [
-  {"side": "SELL", "zone": [3940, 3942], "entry": 3940, "sl": 3945, "tp": [3935, 3930],
-   "trigger": "sweep >3942 lalu M5 close <3940 (M1 CHoCH untuk entry)", "lot": "0.04", "score": "4/5", "type": "(rejection)"},
-  {"side": "SELL", "zone": [3933, 3935], "zone_label": "pivot 3935", "entry": 3933, "sl": 3938, "tp": [3928, 3923],
-   "trigger": "M5 close <3933 (pivot jebol), lalu retest 3933-3935 gagal", "lot": "0.04", "score": "4/5", "type": "(breakout-retest)"}
- ]}
+{"title": "XAUUSD Scalping - Sesi London: NO TRADE", "time": "2026-11-04 13:49 WIB",
+ "price": 4016.7, "source": "FXEmpire 06:47 UTC", "valid_until": "17:00 WIB",
+ "bias": "NO TRADE. Spike vertikal +\\$70 dalam 2 jam (3947 jam 04:15 UTC ke 4016 jam 06:47 UTC, midterm AS + dolar lemah). H1 naik, H4 masih di bawah MA20 D1 ~4078 = trend konflik. Tidak ada zona >=2 pembalikan dalam \\$15: 4000 baru jebol, belum dites ulang sebagai support. ATR M5 saat spike kemungkinan > \\$5, SL \\$5 masuk noise.",
+ "note": "Skema level dari harga + level analis, bukan candle M1-M15. BUY 4000-4003 (revisi 2) dibatalkan. Bukan saran finansial.",
+ "levels": [{"price": 4010.8, "label": "Support pivot FXEmpire"},
+            {"price": 4000.0, "label": "Ex-resistance 4000 (belum retest)"},
+            {"price": 3947.5, "label": "Spot 04:15 UTC (awal spike)"}],
+ "signals": []}
