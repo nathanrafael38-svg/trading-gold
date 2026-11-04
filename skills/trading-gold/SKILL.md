@@ -5,7 +5,7 @@ description: Rencana scalping XAUUSD per sesi (multi-timeframe M1-H4: konteks H4
 
 # /trading-gold (mode scalping)
 
-Ini SCALPING, bukan swing. Timeframe: H4 konteks, H1 bias, M15 zona, M5 trigger, M1 eksekusi. Zona harus dekat harga: maksimal $15 (150 pips) dari harga saat analisa. Zona yang lebih jauh dari itu bukan scalping: jangan dimasukkan ke sinyal.
+Ini SCALPING, bukan swing. Simbol utama XAUUSD; pair lain hanya kalau setupnya lebih baik (Langkah 6). Timeframe: H4 konteks, H1 bias, M15 zona, M5 trigger, M1 eksekusi. Zona harus dekat harga: maksimal $15 (150 pips) dari harga saat analisa. Zona yang lebih jauh dari itu bukan scalping: jangan dimasukkan ke sinyal.
 
 Tujuan: rencana scalping XAUUSD untuk sesi berikutnya (London 14:00–17:00 WIB atau New York 19:30–23:00 WIB). Isinya 1–2 zona dan trigger M5 yang dieksekusi Nathan sendiri, atau "NO TRADE". Bahasa output: Indonesia, tegas, tanpa basa-basi.
 
@@ -46,6 +46,7 @@ m15=get("GC%3DF","15m","10d")
 m5=get("GC%3DF","5m","5d")
 m1=get("GC%3DF","1m","1d")
 dxy=get("DX-Y.NYB","15m","5d")
+# pair lain: "EURUSD=X", "GBPUSD=X", "JPY=X" (USDJPY), "GBPJPY=X", "SI%3DF" (silver)
 ```
    GC=F adalah futures: geser semua level dengan selisih ke harga spot terbaru dari sumber spot (basis beberapa dolar, penting karena SL cuma $5).
 2. Kalau diblok: WebFetch halaman analis yang bisa dibuka (FXEmpire gold forecast, RoboForex daily gold forecast, Mitrade gold). Cari URL hari ini lewat WebSearch "XAUUSD intraday levels today <tanggal>". Ambil harga terakhir, pivot harian (P, R1, S1), high/low kemarin, support/resistance intraday.
@@ -55,37 +56,49 @@ dxy=get("DX-Y.NYB","15m","5d")
 - Kalender: WebFetch `https://nfs.faireconomy.media/ff_calendar_thisweek.json`. Daftar event USD High/Medium di jendela sesi, dalam WIB (UTC+7). Tandai jam blackout (±15 menit).
 - Nada pasar hari ini: satu kalimat (Fed hawkish/dovish, yield, DXY intraday, risk-off). Dipakai sebagai poin skor, bukan alasan utama entry.
 
-## Langkah 3: Konteks H4 dan bias H1
-- H4: arah trend besar dan level kunci (swing high/low H4, MA20 D1). Sinyal melawan H4 maksimal skor 3.
-- EMA50 dan EMA200 H1: harga di atas keduanya = bias buy, di bawah keduanya = bias sell, di antara = netral (hanya entry di ujung range).
-- Struktur H1: HH+HL / LH+LL, BOS terakhir.
+## Faktor teknikal wajib (urutan prioritas dari Nathan)
+1. **Trend**: alasan utama. Tidak ada entry melawan trend H1, dan tidak melawan trend H4.
+2. **Supply & Demand**: zona tempat harga sudah berbalik arah beberapa kali (minimal 2 pembalikan terkonfirmasi), bukan zona sekali sentuh.
+3. **Liquidity sweep**: area tempat stop menumpuk (equal high/low, high/low Asia, PDH/PDL, swing high/low jelas). Entry terbaik setelah area ini disapu lalu harga kembali.
+4. **Chart pattern**: pakai kalau memang terbentuk (double top/bottom, head & shoulders, flag, triangle, wedge, channel). Jangan dipaksa.
+
+## Langkah 3: Trend (gerbang utama)
+- H4: arah trend besar dari struktur (HH+HL = naik, LH+LL = turun) dan posisi terhadap MA20 D1. Catat swing high/low H4 terakhir.
+- H1: EMA50 dan EMA200 plus struktur dan BOS terakhir. Harga di atas keduanya + HH/HL = trend naik; di bawah keduanya + LH/LL = trend turun; di antara atau struktur campur = sideways.
+- Aturan: sinyal hanya searah trend H1 dan tidak melawan H4. Kalau H1 sideways, hanya entry di ujung range dengan skor maksimal 3. Kalau H1 dan H4 berlawanan, tulis "trend konflik" dan maksimal skor 3.
 - ATR(14) M5 dan M15. Kalau ATR M5 > $5, SL $5 masuk noise: tulis peringatan dan kurangi skor 1.
 
-## Langkah 4: Zona M15
-- Level likuiditas: high/low sesi Asia, high/low kemarin (PDH/PDL), pivot harian, angka bulat kelipatan $10.
-- Demand M15: base 1–3 candle sebelum impuls naik >= 2 x ATR M15 yang memecah swing high. Supply: kebalikannya.
-- Prioritas: zona fresh, searah bias H1, berimpit dengan level likuiditas. Pilih maksimal 2 zona (satu buy, satu sell, atau dua searah bias).
-- Lebar zona harus <= $3. Zona lebih lebar dari itu tidak cocok untuk SL $5: ambil sisi proksimal saja.
+## Langkah 4: Zona Supply & Demand terkonfirmasi (M15, dicek di H1)
+- Cari level harga tempat harga sudah berbalik minimal 2 kali (sentuh lalu gerak berlawanan >= 1,5 x ATR M15). Hitung jumlah pembalikannya dan tulis tanggal/jamnya di output.
+- Demand = area pembalikan naik; supply = area pembalikan turun. Bekas support yang jebol jadi supply (flip), dan sebaliknya; flip yang sudah dites ulang dan bertahan dihitung sebagai konfirmasi.
+- Zona harus searah trend (demand saat trend naik, supply saat trend turun), maksimal $15 dari harga, lebar <= $3 (kalau lebih lebar, ambil sisi proksimal).
+- Peringatan: zona yang sudah dites 4 kali atau lebih makin lemah (order sudah terserap). Tulis catatan dan kurangi skor 1.
 
-## Langkah 5: Trigger M5 (dieksekusi Nathan)
-Salah satu, setelah harga masuk zona:
-- BUY: sweep low zona atau low Asia, lalu candle M5 close kembali di atas level itu, ATAU CHoCH bullish M5 (break lower high terakhir).
-- SELL: sweep high zona atau high Asia, lalu candle M5 close kembali di bawah level itu, ATAU CHoCH bearish M5 (break higher low terakhir).
-- Entry di close candle trigger atau limit di retest 50% candle trigger. SL $5 dari entry, harus di luar wick sweep; kalau tidak muat, skip.
-- M1 (opsional, untuk entry lebih presisi): setelah trigger M5, tunggu CHoCH M1 searah lalu entry di retest-nya. SL tetap $5.
-- Setup lanjutan (continuation): kalau level kunci terdekat (pivot, high/low Asia) jebol dengan M5 close, entry di retest level itu searah breakout.
+## Langkah 5: Liquidity sweep, chart pattern, dan trigger (M5/M1, dieksekusi Nathan)
+- Petakan area likuiditas di dekat zona: equal high/low, high/low Asia, PDH/PDL, swing high/low M15, angka bulat.
+- Trigger utama: harga menyapu area likuiditas di atas supply / di bawah demand, lalu candle M5 close kembali ke dalam zona. Alternatif: CHoCH M5 searah trend di zona.
+- M1 untuk presisi: setelah trigger M5, entry di retest CHoCH M1. SL tetap $5 dan harus di luar wick sweep; kalau tidak muat, skip.
+- Chart pattern (kalau ada): tulis nama pattern, timeframe, neckline/batas, dan target measured move. Pattern breakout + retest boleh jadi trigger kalau searah trend.
+- Setup lanjutan: level kunci jebol dengan close M5 searah trend, lalu entry di retest.
 
-## Langkah 6: Skor
-Skor 0–5 per zona, satu poin masing-masing:
-1. Searah bias H1 dan tidak melawan trend H4.
-2. Zona fresh M15 dan berimpit level likuiditas (Asia high/low, PDH/PDL, pivot, angka bulat).
-3. Ada sweep likuiditas yang jelas di zona (stop hunt), bukan cuma sentuhan.
-4. Nada fundamental searah, atau netral tanpa berita besar.
-5. Tidak ada event USD High di jendela sesi selain jam blackout yang bisa dihindari; spread normal.
+## Langkah 6: Indeks dan pair lain
+- DXY: arah intraday (M15/H1) dan level terdekat. Untuk XAUUSD dan pair XXXUSD, DXY naik = tekanan sell, DXY turun = dukungan buy. Korelasi ke gold bisa patah (Okt 2026); kalau patah, tulis.
+- JPYX (dibaca sebagai indeks yen / JXY): arah yen untuk pair JPY. Kalau data JXY tidak ada, pakai kebalikan USDJPY sebagai proxy dan tulis itu.
+- Scan singkat EURUSD, GBPUSD, USDJPY, GBPJPY, XAGUSD dengan faktor yang sama (trend, zona terkonfirmasi, sweep). Masukkan maksimal 1 pair tambahan ke sinyal, hanya kalau skornya >= 4 dan lebih baik dari XAUUSD. Sebutkan nama pair lain yang dilewati dan alasan singkatnya.
+- Lot pair FX (akun cent, pip = 0,0001; JPY pip = 0,01): 1.00 lot ≈ 10 USC per pip untuk XXXUSD; pair JPY ≈ 1000/USDJPY USC per pip. Lot = 24 USC / (50 pip x nilai pip per lot). EURUSD/GBPUSD: 0.04. GBPJPY/USDJPY di ~155: 0.07. Verifikasi nilai pip di MT5.
 
-Skor >= 4: rencana aktif. Skor 3: aktif, lot setengah (0.02). Skor <= 2: NO TRADE.
+## Langkah 7: Skor
+Gerbang: trend searah (Langkah 3) dan zona terkonfirmasi >= 2 pembalikan (Langkah 4). Kalau salah satu gagal: NO TRADE untuk zona itu.
+Lalu skor 0–5, satu poin masing-masing:
+1. Trend H1 dan H4 searah (bukan sekadar tidak berlawanan).
+2. Zona punya >= 2 pembalikan terkonfirmasi dan dites < 4 kali.
+3. Ada liquidity sweep yang jelas di zona (atau area likuiditas tepat di balik zona, siap disapu).
+4. Konfirmasi tambahan: chart pattern searah, ATAU indeks (DXY/JXY) searah.
+5. Tidak ada event USD High di jendela sesi selain blackout yang bisa dihindari; nada fundamental tidak berlawanan; spread normal.
 
-## Langkah 7: Output (format sinyal + gambar)
+Skor >= 4: rencana aktif. Skor 3: aktif, lot setengah. Skor <= 2: NO TRADE.
+
+## Langkah 8: Output (format sinyal + gambar)
 Format wajib, untuk setiap zona:
 1. Gambar (kartu sinyal PNG)
 2. Area entry + jenis entry (BUY/SELL, setelah konfirmasi M5)
@@ -102,7 +115,9 @@ Cara membuat gambar:
 Teks balasan (selain gambar), singkat:
 ```
 XAUUSD <sesi> | harga X (sumber, jam) | s/d HH:MM WIB
-1) SELL area X-X (entry ~X) | TP1 X (+50 pips) TP2 X (+100 pips) | SL X (-50 pips) | lot 0.04 | skor N/5
+Trend: H4 <..>, H1 <..> | DXY <..> | JXY <..> (kalau pair JPY)
+1) <PAIR> SELL area X-X (entry ~X) | TP1 X (+50 pips) TP2 X (+100 pips) | SL X (-50 pips) | lot 0.04 | skor N/5
+   Zona: N pembalikan (<jam/tanggal>) | Likuiditas: <area sweep> | Pattern: <nama/tidak ada>
    Trigger: <...>
 2) BUY ...
 Berita: <jam WIB>. Mode B: lot X.XX, rugi di SL XXXX USC.
@@ -113,5 +128,5 @@ Baris push satu kalimat, <= 200 karakter, tanpa markdown, contoh:
 `XAU London: SELL 3939-3942 SL 3944 (-50p) TP 3934/3929 (+50/+100p) 0.04 lot skor 4/5 s/d 17:00 WIB`
 Kalau sesi ini berjalan dari jadwal otomatis, jadikan baris push itu kalimat pertama ringkasan akhir (itu yang muncul di notifikasi HP).
 
-## Langkah 8: Jurnal
+## Langkah 9: Jurnal
 Tambahkan satu baris per zona ke `signals/journal.csv`: `tanggal,sesi,arah,entry,sl,tp1,skor,status` (status awal `open`). Di run berikutnya, cek rencana sebelumnya dari data harga: tidak tersentuh / kena SL / TP1 / TP2 / kedaluwarsa, lalu update status. Hitung win rate dan R rata-rata kumulatif dan tampilkan di output. Tanpa jurnal, aturan ini tidak bisa dibuktikan punya edge.
