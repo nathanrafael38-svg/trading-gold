@@ -1,9 +1,11 @@
 ---
 name: trading-gold
-description: Rencana scalping XAUUSD per sesi (bias H1, zona supply/demand M15, trigger M5) dengan lot sizing akun Exness cent. Pakai untuk /trading-gold atau saat diminta sinyal scalping gold.
+description: Rencana scalping XAUUSD per sesi (multi-timeframe M1-H4: konteks H4, bias H1, zona M15, trigger M5, entry M1) dengan lot sizing akun Exness cent. Pakai untuk /trading-gold atau saat diminta sinyal scalping gold.
 ---
 
 # /trading-gold (mode scalping)
+
+Ini SCALPING, bukan swing. Timeframe: H4 konteks, H1 bias, M15 zona, M5 trigger, M1 eksekusi. Zona harus dekat harga: maksimal $15 (150 pips) dari harga saat analisa. Zona yang lebih jauh dari itu bukan scalping: jangan dimasukkan ke sinyal.
 
 Tujuan: rencana scalping XAUUSD untuk sesi berikutnya (London 14:00–17:00 WIB atau New York 19:30–23:00 WIB). Isinya 1–2 zona dan trigger M5 yang dieksekusi Nathan sendiri, atau "NO TRADE". Bahasa output: Indonesia, tegas, tanpa basa-basi.
 
@@ -38,20 +40,23 @@ def get(sym, iv, rng):
     r=json.load(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=15))["chart"]["result"][0]
     q=r["indicators"]["quote"][0]
     return [(t,o,h,l,c) for t,o,h,l,c in zip(r["timestamp"],q["open"],q["high"],q["low"],q["close"]) if c]
+h4src=get("GC%3DF","60m","60d")  # resample per 4 jam untuk H4
 h1=get("GC%3DF","60m","30d")
 m15=get("GC%3DF","15m","10d")
 m5=get("GC%3DF","5m","5d")
+m1=get("GC%3DF","1m","1d")
 dxy=get("DX-Y.NYB","15m","5d")
 ```
    GC=F adalah futures: geser semua level dengan selisih ke harga spot terbaru dari sumber spot (basis beberapa dolar, penting karena SL cuma $5).
 2. Kalau diblok: WebFetch halaman analis yang bisa dibuka (FXEmpire gold forecast, RoboForex daily gold forecast, Mitrade gold). Cari URL hari ini lewat WebSearch "XAUUSD intraday levels today <tanggal>". Ambil harga terakhir, pivot harian (P, R1, S1), high/low kemarin, support/resistance intraday.
-3. Kalau sesi punya akses ke PC Nathan (computer use, read-only) dan Edge menampilkan TradingView XAUUSD, ambil screenshot M15 dan M5. Jangan klik apa pun di MT5.
+3. Kalau sesi punya akses ke PC Nathan (computer use, read-only) dan Edge menampilkan TradingView XAUUSD, ambil screenshot H4, H1, M15, M5, M1. Jangan klik apa pun di MT5.
 
 ## Langkah 2: Filter fundamental (bukan penentu arah)
 - Kalender: WebFetch `https://nfs.faireconomy.media/ff_calendar_thisweek.json`. Daftar event USD High/Medium di jendela sesi, dalam WIB (UTC+7). Tandai jam blackout (±15 menit).
 - Nada pasar hari ini: satu kalimat (Fed hawkish/dovish, yield, DXY intraday, risk-off). Dipakai sebagai poin skor, bukan alasan utama entry.
 
-## Langkah 3: Bias H1
+## Langkah 3: Konteks H4 dan bias H1
+- H4: arah trend besar dan level kunci (swing high/low H4, MA20 D1). Sinyal melawan H4 maksimal skor 3.
 - EMA50 dan EMA200 H1: harga di atas keduanya = bias buy, di bawah keduanya = bias sell, di antara = netral (hanya entry di ujung range).
 - Struktur H1: HH+HL / LH+LL, BOS terakhir.
 - ATR(14) M5 dan M15. Kalau ATR M5 > $5, SL $5 masuk noise: tulis peringatan dan kurangi skor 1.
@@ -67,10 +72,12 @@ Salah satu, setelah harga masuk zona:
 - BUY: sweep low zona atau low Asia, lalu candle M5 close kembali di atas level itu, ATAU CHoCH bullish M5 (break lower high terakhir).
 - SELL: sweep high zona atau high Asia, lalu candle M5 close kembali di bawah level itu, ATAU CHoCH bearish M5 (break higher low terakhir).
 - Entry di close candle trigger atau limit di retest 50% candle trigger. SL $5 dari entry, harus di luar wick sweep; kalau tidak muat, skip.
+- M1 (opsional, untuk entry lebih presisi): setelah trigger M5, tunggu CHoCH M1 searah lalu entry di retest-nya. SL tetap $5.
+- Setup lanjutan (continuation): kalau level kunci terdekat (pivot, high/low Asia) jebol dengan M5 close, entry di retest level itu searah breakout.
 
 ## Langkah 6: Skor
 Skor 0–5 per zona, satu poin masing-masing:
-1. Searah bias H1.
+1. Searah bias H1 dan tidak melawan trend H4.
 2. Zona fresh M15 dan berimpit level likuiditas (Asia high/low, PDH/PDL, pivot, angka bulat).
 3. Ada sweep likuiditas yang jelas di zona (stop hunt), bukan cuma sentuhan.
 4. Nada fundamental searah, atau netral tanpa berita besar.

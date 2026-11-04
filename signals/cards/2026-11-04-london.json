@@ -1,11 +1,11 @@
-{"title": "XAUUSD Scalping - Sesi London", "time": "2026-11-04 10:03 WIB",
- "price": 3927.7, "source": "FXEmpire 03:03 UTC", "valid_until": "17:00 WIB",
- "bias": "Bearish (di bawah MA20 D1 ~4078, channel turun, ekspektasi Fed hike)",
- "note": "Skema level dari harga + level analis, bukan candle M5/M15. Entry hanya setelah trigger M5. 1 pip = $0,10. Bukan saran finansial.",
- "levels": [{"price": 3936.6, "label": "Pivot"}, {"price": 3902.8, "label": "S1"}, {"price": 3971, "label": "High Selasa"}],
+{"title": "XAUUSD Scalping - Sesi London (revisi)", "time": "2026-11-04 10:35 WIB",
+ "price": 3935.4, "source": "FXEmpire 03:35 UTC", "valid_until": "17:00 WIB",
+ "bias": "H4 bearish, H1 bearish (di bawah MA20 D1 ~4078, channel turun, Fed hike). Buy tidak ada: melawan trend dan mentok resistance 3940.",
+ "note": "Skema level dari harga + level analis, bukan candle M1-M15. Entry hanya setelah trigger M5 (M1 untuk presisi). 1 pip = $0,10. Bukan saran finansial.",
+ "levels": [{"price": 3942, "label": "Resistance (ex-support)"}],
  "signals": [
-  {"side": "SELL", "zone": [3939, 3942], "entry": 3939, "sl": 3944, "tp": [3934, 3929],
-   "trigger": "sweep >3942 lalu M5 close <3939", "lot": "0.04", "score": "4/5", "type": "(konfirmasi M5)"},
-  {"side": "BUY", "zone": [3870, 3873], "entry": 3872, "sl": 3867, "tp": [3877, 3882],
-   "trigger": "sweep <3870 lalu M5 close >3872", "lot": "0.02", "score": "3/5", "type": "(konfirmasi M5)"}
+  {"side": "SELL", "zone": [3940, 3942], "entry": 3940, "sl": 3945, "tp": [3935, 3930],
+   "trigger": "sweep >3942 lalu M5 close <3940 (M1 CHoCH untuk entry)", "lot": "0.04", "score": "4/5", "type": "(rejection)"},
+  {"side": "SELL", "zone": [3933, 3935], "zone_label": "pivot 3935", "entry": 3933, "sl": 3938, "tp": [3928, 3923],
+   "trigger": "M5 close <3933 (pivot jebol), lalu retest 3933-3935 gagal", "lot": "0.04", "score": "4/5", "type": "(breakout-retest)"}
  ]}
