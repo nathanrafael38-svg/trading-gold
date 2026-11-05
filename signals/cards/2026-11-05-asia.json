@@ -1,0 +1,11 @@
+{"title": "XAUUSD Scalping - Asia/pra-London: NO TRADE", "time": "2026-11-05 07:05 WIB",
+ "price": 4066.0, "source": "FXEmpire 00:01 UTC", "valid_until": "10:00 WIB",
+ "bias": "NO TRADE. H1 naik kuat (+\\$146 dari low 3919.85 dalam 1 hari), tapi harga \\$4-16 di bawah atap 4070 (high 6 hari) / 4075 (MA20 D1) / 4082 (swing high). SELL dilarang (melawan H1). BUY = beli di bawah resistance setelah rally, demand <=\\$15 (4051-4060) tidak terbukti >=2 pembalikan tanpa candle.",
+ "note": "Skema level dari harga + level analis (FXEmpire), bukan candle. Claims 20:30 WIB (Medium), NFP besok 20:30 WIB. FedWatch ~80% hike Des. Bukan saran finansial.",
+ "levels": [{"price": 4098.0, "label": "Spike low Maret / resistance"},
+            {"price": 4082.0, "label": "Swing high / resistance kunci"},
+            {"price": 4075.0, "label": "MA20 D1"},
+            {"price": 4070.0, "label": "High 6 hari (Rabu)"},
+            {"price": 4046.0, "label": "Bekas resistance IG (flip?)"},
+            {"price": 4019.1, "label": "Support pivot FXEmpire"}],
+ "signals": []}
