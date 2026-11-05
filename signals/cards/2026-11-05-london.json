@@ -1,0 +1,11 @@
+{"title": "XAUUSD Scalping - Sesi London: NO TRADE", "time": "2026-11-05 13:50 WIB",
+ "price": 4122.3, "source": "FXEmpire 06:40 UTC", "valid_until": "17:00 WIB",
+ "bias": "NO TRADE. H4 dan H1 naik (H4 keluar dari descending channel, tembus swing high 4082; RSI H4 > 70). Harga +\\$200 dari low 3919.85 dalam ~30 jam, \\$16 di bawah high Asia 4138. SELL dilarang (lawan trend). BUY: tidak ada demand >=2 pembalikan terbukti dalam \\$15 (4107-4137) tanpa candle.",
+ "note": "Skema level dari harga + level analis, bukan candle M1-M15. Kondisional (cek manual): retest 4113-4118 ditolak M5 2x -> BUY ~4117 SL 4112 TP 4122/4127, 0.02 lot. Bukan saran finansial.",
+ "levels": [{"price": 4146.0, "label": "Resistance H4 (FXEmpire)"},
+            {"price": 4138.1, "label": "High Asia (TradingKey)"},
+            {"price": 4118.3, "label": "R1 harian (FXEmpire)"},
+            {"price": 4104.0, "label": "Bawah band 4104-4115 (Mitrade)"},
+            {"price": 4100.0, "label": "Support 4100 (TradingKey)"},
+            {"price": 4075.0, "label": "Batas channel / bull line (FXEmpire)"}],
+ "signals": []}
